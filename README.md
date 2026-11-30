@@ -4,6 +4,18 @@
 
 ### 模组智能体可玩性规范
 
+<p align="center">
+  <img src="assets/maps.png" alt="MAPS — Mod Agent Playability Specification" width="420">
+</p>
+
+<p align="center">
+  <a href="#"><img alt="status" src="https://img.shields.io/badge/status-Draft%200.1-orange"></a>
+  <a href="spec/playability.md"><img alt="levels" src="https://img.shields.io/badge/levels-MAPS--0%20%E2%86%92%20MAPS--3-36d6d0"></a>
+  <a href="LICENSE-docs"><img alt="docs license" src="https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey"></a>
+  <a href="LICENSE-code"><img alt="code license" src="https://img.shields.io/badge/code-MIT-green"></a>
+  <a href="https://github.com/Buddy-MC/MAPS-spec"><img alt="repository" src="https://img.shields.io/badge/repo-Buddy--MC%2FMAPS--spec-24292f"></a>
+</p>
+
 > 状态：Draft 0.1 · 2026-11-27
 > 维护者：Buddy-MC
 > 参考实现：Buddy（[`../Buddy-mod`](../Buddy-mod)）
@@ -12,6 +24,23 @@
 ## 一句话
 
 **MAPS 是一份"模组对 Agent 可玩"的最低接口面约定。** 它不要求模组内置 AI，也不要求模组为某一个宿主写死；它要求模组把"是什么、能做什么、现在是什么状态、为什么不行"用机器可读的方式说出来。
+
+## 给 Agent 看的模组地图
+
+**MAPS 不是攻略，是给 Agent 看的模组地图。** 它不教 Agent 背通关流程，而是把模组画成一张可查询的地图：入口在哪、路怎么走、现在站在哪、哪条路被什么挡住。
+
+| MAPS 层 | 地图类比 | 回答的问题 |
+|---|---|---|
+| **MAPS-0 Card** | 图钉 / 图例 | 这是什么模组？入口在哪？边界在哪？ |
+| **MAPS-1 Knowledge** | 路线 / 地标 | 从目标到操作怎么走？配方、机器、工序是什么？ |
+| **MAPS-2 State & Actions** | 当前位置 + 可走边 | 现在在哪？能做什么？哪条路被什么挡住？ |
+| **MAPS-3 Feedback & Plan** | 导航 / 重规划 | 走到哪了？能不能先试算？失败怎么绕？ |
+
+这张地图是分层的：只做 **MAPS-0** 的模组只有"图钉"，Agent 知道它存在，但不知道路怎么走；做到 **MAPS-2** 才有实时位置和可走边；做到 **MAPS-3** 才像导航，能试算、报进度、失败重规划。宿主启动时扫描已加载模组的 jar，读取名片并合并成"已装模组地图"，再用运行时注册表校正缺失的入口。
+
+一句话对外介绍：
+
+> **MAPS 给每个模组画一张 Agent 能读的地图：入口、路线、当前位置、可行动作和此路不通的原因。**
 
 ## 问题
 
@@ -50,6 +79,7 @@ MAPS-0 是入口；MAPS-3 是理想态。一个模组可以只做 MAPS-0（一�
 ```
 MAPS/
 ├── README.md                     ← 本文件：定位、模型、级别
+├── assets/maps.png               ← 项目图标
 ├── spec/
 │   ├── mod-card.md               ← MAPS-0：Mod Card 规范
 │   └── playability.md            ← MAPS-1/2/3：知识、状态、动作、反馈
