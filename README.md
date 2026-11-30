@@ -83,6 +83,22 @@ Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
 - 知识树：[`docs/knowledge-tree.md`](docs/knowledge-tree.md)
 - Part I 规范：[`spec/playbook.md`](spec/playbook.md)
 - Part I 示例：[`examples/farmers-delight-playbook/`](examples/farmers-delight-playbook/)
+- Overlay 规范：[`spec/overlay.md`](spec/overlay.md)
+- Overlay 示例：[`examples/farmers-delight-overlay/`](examples/farmers-delight-overlay/)
+
+## Overlay
+
+Canonical 数据在 jar 内；玩家/整合包/服务器可以通过 overlay 增补或修正知识，不修改 jar。
+
+```text
+jar canonical
+  ← modpack overlay
+  ← user overlay
+  ← world/server overlay
+```
+
+Overlay 只改 MAPS 数据，不改模组代码、API 行为、状态或动作。  
+详见 [`spec/overlay.md`](spec/overlay.md) 和 [`schema/overlay.schema.json`](schema/overlay.schema.json)。
 
 ## 符合级别
 
@@ -104,13 +120,16 @@ MAPS/
 ├── spec/
 │   ├── mod-card.md               ← MAPS-0：Mod Card 规范
 │   ├── playbook.md               ← MAPS-1：Part I 结构化教程
-│   └── playability.md            ← MAPS-2/3：状态、动作、反馈
+│   ├── playability.md            ← MAPS-2/3：状态、动作、反馈
+│   └── overlay.md                ← 数据包/本地覆盖规范
 ├── schema/
-│   └── modcard.schema.json       ← Mod Card 的 JSON Schema（schema = 1）
+│   ├── modcard.schema.json       ← Mod Card 的 JSON Schema（schema = 1）
+│   └── overlay.schema.json       ← Overlay 的 JSON Schema（schema = 1）
 ├── examples/
 │   ├── create.modcard.json
 │   ├── farmers-delight.modcard.json
-│   └── farmers-delight-playbook/ ← Part I 结构化教程示例
+│   ├── farmers-delight-playbook/ ← Part I 结构化教程示例
+│   └── farmers-delight-overlay/  ← 数据包 Overlay 示例
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
     └── knowledge-tree.md         ← 知识树与两部分

@@ -305,7 +305,18 @@ failure_example:
 symptom → possible causes → how to verify → fix → prevent
 ```
 
-## 11. 检索与上下文
+## 11. Overlay
+
+作者写 canonical；玩家、整合包和服务器 SHOULD 通过 overlay 增补或修正，不直接改 jar。
+
+- 数据包：`data/<pack_namespace>/agent/overrides/<modid>/...`
+- 玩家本地：`<config>/buddy/maps/overrides/<modid>/...`
+- 操作：`add` / `replace` / `merge` / `disable`
+- 优先级与合并规则见 [`overlay.md`](overlay.md)
+
+Overlay 只能改 MAPS 数据，不能改代码、API、状态或权限。
+
+## 12. 检索与上下文
 
 宿主 MUST 支持按需读取，不能默认全量注入。
 
@@ -324,7 +335,7 @@ playbook.pitfall(symptom)
 返回 SHOULD 是摘要 + id；全文按 id 再取。  
 同一会话 SHOULD 缓存已读条目。
 
-## 12. 版本、来源与安全
+## 13. 版本、来源与安全
 
 - `manifest.schema` 不兼容变更 MUST 递增；
 - 每条知识 SHOULD 带 `version`、`source`、`confidence`；
@@ -333,7 +344,7 @@ playbook.pitfall(symptom)
 - 不包含隐私、密钥、服务器地址；
 - 示例中的坐标/玩家名 SHOULD 是占位符。
 
-## 13. 最小验收
+## 14. 最小验收
 
 - [ ] `agent/modcard.json` 可读
 - [ ] `playbook/manifest.json` 可读

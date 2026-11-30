@@ -97,12 +97,14 @@ Example       → 只取最接近当前状态的一两个
 ## 5. 数据来源优先级
 
 ```text
-1. 运行时 registry / 游戏状态
-2. 模组自己的 API
-3. JEI / EMI / recipe provider
-4. MAPS 作者提供的 canonical facts / playbook
-5. 整合包 overlay
-6. Agent 的 world experience
+运行时 registry / 游戏状态
+  → 模组自己的 API
+    → JEI / EMI / recipe provider
+      → world/server overlay
+        → user overlay
+          → modpack overlay
+            → jar canonical facts / playbook
+              → Agent 的 world experience
 ```
 
 能运行时查的不要抄；查不到的才写进 MAPS。每条知识 SHOULD 带：
@@ -110,6 +112,18 @@ Example       → 只取最接近当前状态的一两个
 ```text
 source, version, confidence, verified_world?
 ```
+
+## 5.1 Overlay
+
+Canonical 写在 jar；玩家/整合包/服务器通过 overlay 增补或修正：
+
+```text
+data/<pack_namespace>/agent/overrides/<modid>/
+<config>/buddy/maps/overrides/<modid>/
+```
+
+支持 `add` / `replace` / `merge` / `disable`。  
+Overlay 只改知识，不改代码、API、状态或权限。详见 [`../spec/overlay.md`](../spec/overlay.md)。
 
 ## 6. Playability 是另一条轴
 

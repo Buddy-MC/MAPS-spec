@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:maps:spec:overlay:1",
+  "title": "MAPS Overlay",
+  "description": "A data-pack or local overlay that adds, replaces, merges or disables MAPS nodes without changing the mod jar.",
+  "type": "object",
+  "required": ["schema", "mod", "layer", "operations"],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "mod": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "layer": {
+      "enum": ["pack", "user", "world"]
+    },
+    "priority": {
+      "type": "integer",
+      "description": "Optional ordering inside a layer; lower runs first."
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/add" },
+          { "$ref": "#/$defs/replace" },
+          { "$ref": "#/$defs/merge" },
+          { "$ref": "#/$defs/disable" }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["op", "id"],
+      "properties": {
+        "op": { "type": "string" },
+        "id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string" },
+        "confidence": { "enum": ["low", "medium", "high"] },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "add": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "properties": {
+            "op": { "const": "add" },
+            "kind": { "type": "string", "minLength": 1 },
+            "value": {}
+          },
+          "required": ["op", "id", "kind", "value"]
+        }
+      ]
+    },
+    "replace": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "properties": {
+            "op": { "const": "replace" },
+            "kind": { "type": "string", "minLength": 1 },
+            "value": {}
+          },
+          "required": ["op", "id", "kind", "value"]
+        }
+      ]
+    },
+    "merge": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "properties": {
+            "op": { "const": "merge" },
+            "value": { "type": "object" },
+            "append": { "type": "boolean" }
+          },
+          "required": ["op", "id", "value"]
+        }
+      ]
+    },
+    "disable": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "properties": {
+            "op": { "const": "disable" }
+          },
+          "required": ["op", "id"]
+        }
+      ]
+    }
+  }
+}

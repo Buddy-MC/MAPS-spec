@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "mod": "farmersdelight",
+  "layer": "world",
+  "operations": [
+    {
+      "op": "add",
+      "id": "occurrence:tomato.river",
+      "kind": "occurrence",
+      "value": {
+        "subject": "block:farmersdelight:tomato_crop",
+        "where": {
+          "biomes": ["plains", "meadow"],
+          "near": ["water"],
+          "light": ">=9",
+          "soil": ["grass_block", "farmland"]
+        },
+        "frequency": "uncommon",
+        "source": "world-overlay",
+        "confidence": "low",
+        "verify": "scan_blocks"
+      },
+      "reason": "this pack has riverside farms",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "mod": "farmersdelight",
+  "layer": "world",
+  "operations": [
+    {
+      "op": "merge",
+      "id": "pitfall:pot-without-heat",
+      "value": {
+        "fix": "这个整合包里锅必须放在炉灶上，营火不行"
+      },
+      "reason": "modpack changes heat sources",
+      "confidence": "medium"
+    },
+    {
+      "op": "disable",
+      "id": "example:first-meal.village.success",
+      "reason": "这个整合包没有村庄"
+    }
+  ]
+}
