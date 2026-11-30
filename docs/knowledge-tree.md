@@ -100,11 +100,12 @@ Example       → 只取最接近当前状态的一两个
 运行时 registry / 游戏状态
   → 模组自己的 API
     → JEI / EMI / recipe provider
-      → world/server overlay
+      → agent package overlay
         → user overlay
-          → modpack overlay
-            → jar canonical facts / playbook
-              → Agent 的 world experience
+          → world/server overlay
+            → modpack overlay
+              → jar canonical facts / playbook
+                → Agent 的 world experience
 ```
 
 能运行时查的不要抄；查不到的才写进 MAPS。每条知识 SHOULD 带：
@@ -134,6 +135,8 @@ Playability L1–L4 描述 Agent 实际玩得多好：
 - L2 熟练
 - L3 能指导人
 - L4 能教会另一个 Agent
+
+完整定义、任务测试和反作弊规则见 [`../spec/playability-levels.md`](../spec/playability-levels.md)。
 
 知识树只是 L1 的入场券；L2–L4 还需要状态、动作、反馈、经验和教学能力。
 

@@ -11,8 +11,9 @@
 ```text
 mod.jar/agent/...                 作者原版
   ← modpack overlay               整合包
-  ← user overlay                  玩家本地
   ← world/server overlay          世界/服务器
+  ← user overlay                  玩家本地
+  ← agent package overlay         Agent 自带
 ```
 
 Overlay 只改 **MAPS 数据**，不改模组代码、API 行为、状态或动作。
@@ -23,20 +24,61 @@ Overlay 只改 **MAPS 数据**，不改模组代码、API 行为、状态或动�
 
 ```text
 0. jar canonical
-1. modpack overlay
-2. user client overlay
-3. world/server overlay
+1. modpack data pack
+2. world/server data pack
+3. user client overlay
+4. Agent package overlay
 ```
 
-理由：世界/服务器是共享事实的权威；玩家本地覆盖可以改自己的提示和教程，但不应伪造服务器世界的事实。
-
-如果宿主允许“本地 UI 提示优先”，MAY 对 `tip` / `presentation` 类条目提高 user overlay；MUST NOT 对标记 `authoritative: true` 的服务器条目这样做。
+Agent package 最高，方便单个 Agent 带自己的修正；服务器可以用 `authoritative` 标记保护关键世界事实。
 
 同一层有多个 overlay 时，按宿主的数据包/配置加载顺序，后者覆盖前者；冲突 MUST 记诊断。
 
 ## 3. 位置
 
-### 数据包 / 世界
+### 3.1 Drop-in（默认，推荐）
+
+玩家可以**直接放与模组 jar 内 `agent/` 相同格式的文件**，不需要写操作 JSON：
+
+```text
+data/<pack_namespace>/agent/<modid>/
+├── modcard.json
+├── knowledge/
+│   └── occurrence.json
+└── playbook/
+    ├── manifest.json
+    ├── sections/
+    └── procedures/
+```
+
+用户本地：
+
+```text
+<config>/buddy/maps/<modid>/
+├── modcard.json
+└── playbook/...
+```
+
+Agent package：
+
+```text
+<agent package>/maps/<modid>/
+├── modcard.json
+└── playbook/...
+```
+
+规则：
+
+- 同路径文件：高优先级层**整文件替换**；
+- `manifest.json`：按 `id` 合并 entries，同 id 覆盖，新 id 加入；
+- `registry.json` / `facts.json` / `occurrence.json`：数组按 `id` / `subject` 合并；
+- 新文件但 manifest 未列：解析器 SHOULD 自动发现并加入索引；
+- 缺失文件按低优先级层回退；
+- 不需要写 `add` / `merge` / `replace` 操作。
+
+### 3.2 Patch（可选，精确修改）
+
+只有需要改单个字段/禁用条目时才用：
 
 ```text
 data/<pack_namespace>/agent/overrides/<modid>/
@@ -46,24 +88,20 @@ data/<pack_namespace>/agent/overrides/<modid>/
     └── procedure.patch.md
 ```
 
-### 玩家本地
+用户本地：
 
 ```text
 <config>/buddy/maps/overrides/<modid>/
-├── occurrence.add.json
-└── playbook/
 ```
 
-`<config>` 由宿主定义；默认是游戏实例的 `config/`。
+Patch 格式见第 4 节。  
+**能 drop-in 就 drop-in；patch 是补充，不是主路径。**
 
-### 整合包
+### 3.3 整合包
 
-整合包 SHOULD 使用数据包目录，不直接改 jar。  
-如果整合包提供额外 overlay，MAY 放在自己的命名空间：
+整合包 SHOULD 使用数据包 drop-in，不直接改 jar。  
+如果整合包提供额外 overlay，MAY 放在自己的命名空间。
 
-```text
-data/<pack_namespace>/agent/overrides/<modid>/
-```
 
 ## 4. 文件格式
 

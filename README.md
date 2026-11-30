@@ -90,6 +90,20 @@ Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
 - Part I 示例：[`examples/farmers-delight/playbook/`](examples/farmers-delight/playbook/)
 - Overlay 规范：[`spec/overlay.md`](spec/overlay.md)
 - Overlay 示例：[`examples/farmers-delight/overlay/`](examples/farmers-delight/overlay/)
+- Playability L1–L4：[`spec/playability-levels.md`](spec/playability-levels.md)
+
+## Playability
+
+MAPS 符合度描述“模组暴露了什么”；Playability 描述“Agent 实际玩得多好”：
+
+| 等级 | 名称 | 核心判据 |
+|---|---|---|
+| L1 | 会玩 | 无逐步指挥下完成最小闭环 |
+| L2 | 熟练 | 资源/时间约束、替代路线、失败恢复 |
+| L3 | 能指导人 | 人类只靠它的指南完成新世界任务 |
+| L4 | 能教会另一个 Agent | 被教者达到 L2，并能诊断未知故障 |
+
+完整定义、测试方法和反作弊规则见 [`spec/playability-levels.md`](spec/playability-levels.md)。
 
 ## Overlay
 
@@ -98,8 +112,9 @@ Canonical 数据在 jar 内；玩家/整合包/服务器可以通过 overlay 增
 ```text
 jar canonical
   ← modpack overlay
-  ← user overlay
   ← world/server overlay
+  ← user overlay
+  ← agent package overlay
 ```
 
 Overlay 只改 MAPS 数据，不改模组代码、API 行为、状态或动作。  
