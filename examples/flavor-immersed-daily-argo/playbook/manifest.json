@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily_argo",
+  "part": "playbook",
+  "entry": "entry.md",
+  "entries": [
+    {
+      "id": "stage:first-day",
+      "kind": "stage",
+      "path": "progression/00-first-day.json",
+      "next": ["stage:farm"]
+    },
+    {
+      "id": "stage:farm",
+      "kind": "stage",
+      "path": "progression/10-farm.json",
+      "requires": ["stage:first-day"],
+      "next": ["stage:animals"]
+    },
+    {
+      "id": "stage:animals",
+      "kind": "stage",
+      "path": "progression/20-animals.json",
+      "requires": ["stage:farm"],
+      "next": ["stage:fishing"]
+    },
+    {
+      "id": "stage:fishing",
+      "kind": "stage",
+      "path": "progression/30-fishing.json",
+      "requires": ["stage:first-day"],
+      "next": ["stage:economy"]
+    },
+    {
+      "id": "stage:economy",
+      "kind": "stage",
+      "path": "progression/40-economy.json",
+      "requires": ["stage:farm", "stage:fishing"]
+    },
+    {
+      "id": "proc:sickle-harvest",
+      "kind": "procedure",
+      "path": "procedures/sickle-harvest.md",
+      "stage": "stage:farm",
+      "pitfalls": ["pitfall:sickle-wrong-block"],
+      "source": "source:item/SickleItem.java",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:watering-can",
+      "kind": "procedure",
+      "path": "procedures/watering-can.md",
+      "stage": "stage:farm",
+      "pitfalls": ["pitfall:watering-single-use"],
+      "examples": ["example:watering-can.timing.failure"],
+      "source": "source:item/WateringCanItem.java",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:feeding-trough",
+      "kind": "procedure",
+      "path": "procedures/feeding-trough.md",
+      "stage": "stage:animals",
+      "pitfalls": ["pitfall:trough-capability"],
+      "source": "source:herding/FeedingTroughBlock.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "proc:chicken-coop",
+      "kind": "procedure",
+      "path": "procedures/chicken-coop.md",
+      "stage": "stage:animals",
+      "pitfalls": ["pitfall:coop-serverplayer"],
+      "examples": ["example:coop.hatching.success"],
+      "source": "source:herding/ChickenCoopBlock.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "proc:fishing-rod",
+      "kind": "procedure",
+      "path": "procedures/fishing-rod.md",
+      "stage": "stage:fishing",
+      "pitfalls": ["pitfall:fishing-fake-player"],
+      "source": "source:fishing/ModFishingHook.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "proc:atm-card",
+      "kind": "procedure",
+      "path": "procedures/atm-card.md",
+      "stage": "stage:economy",
+      "source": "source:economy/AtmMenu.java",
+      "confidence": "high"
+    },
+    {
+      "id": "pitfall:sickle-wrong-block",
+      "kind": "pitfall",
+      "path": "pitfalls/sickle-wrong-block.json",
+      "applies_to": ["proc:sickle-harvest"]
+    },
+    {
+      "id": "pitfall:watering-single-use",
+      "kind": "pitfall",
+      "path": "pitfalls/watering-single-use.json",
+      "applies_to": ["proc:watering-can"]
+    },
+    {
+      "id": "pitfall:trough-capability",
+      "kind": "pitfall",
+      "path": "pitfalls/trough-capability.json",
+      "applies_to": ["proc:feeding-trough"]
+    },
+    {
+      "id": "pitfall:coop-serverplayer",
+      "kind": "pitfall",
+      "path": "pitfalls/coop-serverplayer.json",
+      "applies_to": ["proc:chicken-coop"]
+    },
+    {
+      "id": "pitfall:fishing-fake-player",
+      "kind": "pitfall",
+      "path": "pitfalls/fishing-fake-player.json",
+      "applies_to": ["proc:fishing-rod"]
+    },
+    {
+      "id": "example:watering-can.timing.failure",
+      "kind": "example",
+      "path": "examples/watering-can.timing.failure.md",
+      "procedure": "proc:watering-can",
+      "outcome": "failure"
+    },
+    {
+      "id": "example:coop.hatching.success",
+      "kind": "example",
+      "path": "examples/coop.hatching.success.md",
+      "procedure": "proc:chicken-coop",
+      "outcome": "success"
+    },
+    {
+      "id": "trouble:watering-no-growth",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/watering-no-growth.md",
+      "symptoms": ["crop-not-growing"]
+    },
+    {
+      "id": "trouble:coop-no-hatch",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/coop-no-hatch.md",
+      "symptoms": ["coop-not-hatching"]
+    },
+    {
+      "id": "fact:parent-trellis",
+      "kind": "fact",
+      "path": "../knowledge/facts.json",
+      "subject": "block:farmersdelight:trellis"
+    }
+  ]
+}

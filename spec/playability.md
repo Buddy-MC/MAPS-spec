@@ -75,6 +75,46 @@
 - 提供事务/回滚（能撤销的才撤销，不能就明确说）。
 - 提供批量动作（一次填满一组机器、一次发一班列车）。
 
+### 4.4 交互描述符（SHOULD）
+
+语义动作 SHOULD 能说明“从哪个交互入口进入”，而不是只给一个函数名：
+
+```text
+trigger:
+  kind: use | useOn | interact | interactAt | attack | menuButton | tick | packet
+  target: air | block | entity | menu | item
+  hand: main | off | either
+  sneak: any | required | forbidden
+  hold_ticks: <number>
+  cadence: <ticks>
+  event: <platform event/phase>
+  side: client | server | both
+
+player:
+  type: Player | ServerPlayer
+  fake_player: supported | unsupported | untested
+  requires_client: true | false
+
+automation:
+  menu: none | required
+  inventory_capability: none | Container | ItemHandler | custom
+  server_thread: required | optional
+  tick_dependent: true | false
+
+observe:
+  success: [...]
+  failure: [...]
+```
+
+这能区分：
+
+- 右键空气 vs 右键方块 vs 右键实体；
+- 主手 vs 副手；
+- 单击 vs 长按 vs 重复事件；
+- 客户端输入 vs 服务端结算；
+- 菜单按钮 vs 槽位点击；
+- FakePlayer 能不能完成。
+
 ## 5. MAPS-3：反馈与规划（Feedback & Planning）
 
 ### 5.1 MUST

@@ -251,6 +251,109 @@ stop:
 - 提供 cheap / stable / fast 变体；
 - 明确“什么时候不该用”。
 
+### 8.1 过程条目的交互字段
+
+很多模组的“怎么做”取决于交互入口，而不是配方。Procedure SHOULD 能表达：
+
+```text
+trigger:
+  kind: use | useOn | interact | interactAt | attack | menuButton | tick | packet
+  target: air | block | entity | menu | item
+  hand: main | off | either
+  sneak: any | required | forbidden
+  hold_ticks: <number>          # 需要长按/蓄力的长度
+  cadence: <ticks>              # 需要重复右键/事件的最小间隔
+  event: <platform event/phase> # 如 RightClickBlock@HIGH
+  side: client | server | both
+
+player:
+  type: Player | ServerPlayer
+  fake_player: supported | unsupported | untested
+  requires_client: true | false
+
+automation:
+  menu: none | required
+  inventory_capability: none | Container | ItemHandler | custom
+  server_thread: required | optional
+  tick_dependent: true | false
+
+observe:
+  success: [...]
+  failure: [...]
+
+source:
+  path: <relative source path>
+  methods: [...]
+confidence: low | medium | high
+notes: |
+  可以写长文本，不必把所有东西都塞进结构化字段。
+```
+
+字段不是全必需；但涉及：
+
+- 主/副手差异；
+- 潜行/长按/重复事件；
+- 客户端预测；
+- 菜单/槽位；
+- FakePlayer；
+- 随机刻/冷却；
+- 服务端权威
+
+时 SHOULD 写清楚。
+
+**文本和结构可以混用。**  
+`notes`、`why`、`failure_example` 允许自然语言；只要触发、观察和边界可执行/可验证即可。
+
+### 8.2 菜单、兼容与数据入口
+
+涉及 GUI 的过程 SHOULD 描述菜单语义，而不是只写“打开 GUI”：
+
+```text
+menu:
+  id: flavor_immersed_daily_argo:chicken_coop_menu
+  slots:
+    - index: 0
+      role: hatch
+      accepts: [egg]
+      may_place: mapped_egg_only
+    - index: 1..9
+      role: collect
+  buttons:
+    - id: 0
+      action: toggle_open
+  sync: server_menu
+```
+
+涉及父模组/可选依赖时 SHOULD 写：
+
+```text
+compat:
+  requires: [flavor_immersed_daily, fidworkblock]
+  bridges:
+    - kind: reflection
+      target: flavor_immersed_daily:woodbasin
+      fallback: disable
+  versions:
+    - minecraft: 1.21.1
+      loaders: [neoforge]
+    - minecraft: 1.20.1
+      loaders: [forge]
+      notes: NBT/codec incompatible
+```
+
+涉及数据驱动扩展时 SHOULD 写：
+
+```text
+data:
+  paths:
+    - data/<namespace>/economic_product/
+    - data/<namespace>/fishing_handbook/
+  reload: server
+  notes: resource reload is not the same as server data reload
+```
+
+这些字段不是每个模组都需要；但一旦有 GUI、父模组桥或数据包目录，不写会让 Agent 误判。
+
 ## 9. examples：示例
 
 `examples/` 下每个示例一个文件；成功和失败分开：

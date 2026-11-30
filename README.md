@@ -127,11 +127,12 @@ MAPS/
 │   └── overlay.schema.json       ← Overlay 的 JSON Schema（schema = 1）
 ├── examples/
 │   ├── create/                   ← Create：目前只有 Mod Card
-│   └── farmers-delight/          ← 完整示例：Mod Card + Playbook + Overlay
-│       ├── modcard.json
-│       ├── knowledge/
-│       ├── playbook/
-│       └── overlay/
+│   ├── farmers-delight/          ← 完整示例：Mod Card + Playbook + Overlay
+│   │   ├── modcard.json
+│   │   ├── knowledge/
+│   │   ├── playbook/
+│   │   └── overlay/
+│   └── flavor-immersed-daily-argo/ ← 源码指南局部重写 + 字段缺口试验
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
     └── knowledge-tree.md         ← 知识树与两部分
