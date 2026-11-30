@@ -139,7 +139,7 @@ MAPS/
 │   │   ├── knowledge/
 │   │   ├── playbook/
 │   │   └── overlay/
-│   └── flavor-immersed-daily-argo/ ← 源码指南局部重写 + 字段缺口试验
+│   └── flavor-immersed-daily-argo/ ← 源码指南全量内容迁移 + 字段缺口试验
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
     └── knowledge-tree.md         ← 知识树与两部分
