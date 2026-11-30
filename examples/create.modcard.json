@@ -21,7 +21,6 @@
       "knowledge:recipes",
       "knowledge:machine_map",
       "knowledge:tutorial",
-      "knowledge:playbook",
       "doc:docs/machine-map.md"
     ],
     "verbs": [
@@ -41,7 +40,7 @@
       "scan.block.details.create.train",
       "scan.block.details.create.logistics"
     ],
-    "knowledge": ["recipes", "uses", "info", "machine_map", "tutorial", "playbook"],
+    "knowledge": ["recipes", "uses", "info", "machine_map", "tutorial"],
     "good_at": [
       "turning SU/RPM into machine chains",
       "moving structures with contraptions",
