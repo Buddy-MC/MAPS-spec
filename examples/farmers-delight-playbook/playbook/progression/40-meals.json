@@ -1,0 +1,8 @@
+{
+  "id": "stage:meals",
+  "goal": "准备更完整的餐食或盛宴",
+  "requires": ["stage:cooking-pot"],
+  "actions": ["gather_recipe_inputs", "cook", "serve"],
+  "done_when": "能按食谱做出目标食物",
+  "next": []
+}

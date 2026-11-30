@@ -1,0 +1,9 @@
+{
+  "id": "pitfall:pot-wrong-slots",
+  "symptom": "食材放进去了但没有开始",
+  "cause": "食谱不匹配或容器/槽位角色不对",
+  "fix": "查 recipe provider，按食谱放；不要猜槽位",
+  "severity": "medium",
+  "irreversible": false,
+  "applies_to": ["proc:first-cooked-meal"]
+}

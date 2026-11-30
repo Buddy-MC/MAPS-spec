@@ -56,7 +56,7 @@ Mod Card 是模组对 Agent 的**入口文档**。它回答"这是什么、给�
 | `domains` | string[] | 领域标签：`kinetics`、`food`、`farming`、`logistics`…… |
 | `verbs` | string[] | 动作入口，如 `create.machine.start`。 |
 | `state` | string[] | 状态入口，如 `scan.block.details.create`。 |
-| `knowledge` | string[] | 知识入口：`recipes`、`uses`、`info`、`machine_map`、`tutorial`、`skill`；允许其他。 |
+| `knowledge` | string[] | 知识入口：`recipes`、`uses`、`info`、`machine_map`、`tutorial`、`skill`、`playbook`；允许其他。 |
 | `good_at` | string[] | 擅长什么，帮助 Agent 选型。 |
 | `not_good_at` | string[] | 不擅长什么，防止过度期待。 |
 | `requires_client` | boolean | 是否只在主人客户端可用（JEI、Ponder 这类）。缺省 `false`。 |

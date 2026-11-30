@@ -2,15 +2,142 @@
   "schema": 1,
   "mod": "farmersdelight",
   "part": "playbook",
-  "files": {
-    "entry": "entry.md",
-    "progression": "progression.json",
-    "procedures": "procedures.md",
-    "examples": "examples.md",
-    "pitfalls": "pitfalls.json",
-    "tips": "tips.md",
-    "troubleshooting": "troubleshooting.md",
-    "facts": "../knowledge/facts.json",
-    "occurrence": "../knowledge/occurrence.json"
-  }
+  "entry": "entry.md",
+  "entries": [
+    {
+      "id": "stage:tools",
+      "kind": "stage",
+      "path": "progression/00-tools.json",
+      "next": ["stage:find-crops"]
+    },
+    {
+      "id": "stage:find-crops",
+      "kind": "stage",
+      "path": "progression/10-find-crops.json",
+      "requires": ["stage:tools"],
+      "next": ["stage:cutting-board"]
+    },
+    {
+      "id": "stage:cutting-board",
+      "kind": "stage",
+      "path": "progression/20-cutting-board.json",
+      "requires": ["stage:find-crops"],
+      "next": ["stage:cooking-pot"]
+    },
+    {
+      "id": "stage:cooking-pot",
+      "kind": "stage",
+      "path": "progression/30-cooking-pot.json",
+      "requires": ["stage:cutting-board"],
+      "next": ["stage:meals"]
+    },
+    {
+      "id": "stage:meals",
+      "kind": "stage",
+      "path": "progression/40-meals.json",
+      "requires": ["stage:cooking-pot"]
+    },
+    {
+      "id": "proc:first-cooked-meal",
+      "kind": "procedure",
+      "path": "procedures/first-cooked-meal.md",
+      "stage": "stage:cooking-pot",
+      "pitfalls": [
+        "pitfall:pot-without-heat",
+        "pitfall:pot-wrong-slots"
+      ],
+      "examples": [
+        "example:first-meal.village.success",
+        "example:first-meal.no-heat.failure"
+      ]
+    },
+    {
+      "id": "proc:find-first-mod-crop",
+      "kind": "procedure",
+      "path": "procedures/find-first-mod-crop.md",
+      "stage": "stage:find-crops",
+      "pitfalls": ["pitfall:crop-search-without-tools"],
+      "occurrence": ["occurrence:tomato", "occurrence:rice"]
+    },
+    {
+      "id": "example:first-meal.village.success",
+      "kind": "example",
+      "path": "examples/first-cooked-meal.village.success.md",
+      "procedure": "proc:first-cooked-meal",
+      "outcome": "success"
+    },
+    {
+      "id": "example:first-meal.no-heat.failure",
+      "kind": "example",
+      "path": "examples/first-cooked-meal.no-heat.failure.md",
+      "procedure": "proc:first-cooked-meal",
+      "outcome": "failure"
+    },
+    {
+      "id": "pitfall:pot-without-heat",
+      "kind": "pitfall",
+      "path": "pitfalls/pot-without-heat.json",
+      "applies_to": ["proc:first-cooked-meal"]
+    },
+    {
+      "id": "pitfall:cutting-board-wrong-tool",
+      "kind": "pitfall",
+      "path": "pitfalls/cutting-board-wrong-tool.json",
+      "applies_to": ["stage:cutting-board"]
+    },
+    {
+      "id": "pitfall:crop-search-without-tools",
+      "kind": "pitfall",
+      "path": "pitfalls/crop-search-without-tools.json",
+      "applies_to": ["proc:find-first-mod-crop"]
+    },
+    {
+      "id": "pitfall:pot-wrong-slots",
+      "kind": "pitfall",
+      "path": "pitfalls/pot-wrong-slots.json",
+      "applies_to": ["proc:first-cooked-meal"]
+    },
+    {
+      "id": "trouble:pot-not-working",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/pot-not-working.md",
+      "symptoms": ["pot-not-working"]
+    },
+    {
+      "id": "trouble:cutting-board-not-cutting",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/cutting-board-not-cutting.md",
+      "symptoms": ["cutting-board-not-cutting"]
+    },
+    {
+      "id": "trouble:crops-not-found",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/crops-not-found.md",
+      "symptoms": ["crops-not-found"]
+    },
+    {
+      "id": "tip:early-game",
+      "kind": "tip",
+      "path": "tips/early-game.md",
+      "tags": ["efficiency", "safety", "compatibility"]
+    },
+    {
+      "id": "occurrence:tomato",
+      "kind": "occurrence",
+      "path": "../knowledge/occurrence.json",
+      "subject": "block:farmersdelight:tomato_crop"
+    },
+    {
+      "id": "occurrence:rice",
+      "kind": "occurrence",
+      "path": "../knowledge/occurrence.json",
+      "subject": "block:farmersdelight:rice_crop"
+    },
+    {
+      "id": "fact:tomato-acquisition",
+      "kind": "fact",
+      "path": "../knowledge/facts.json",
+      "subject": "item:farmersdelight:tomato"
+    }
+  ]
 }

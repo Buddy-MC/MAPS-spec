@@ -20,6 +20,7 @@
       "buddy.details:farmersdelight",
       "knowledge:recipes",
       "knowledge:uses",
+      "knowledge:playbook",
       "doc:docs/cooking.md"
     ],
     "verbs": [
@@ -37,7 +38,7 @@
       "scan.block.details.farmersdelight.skillet",
       "scan.block.details.farmersdelight.stove"
     ],
-    "knowledge": ["recipes", "uses", "info"],
+    "knowledge": ["recipes", "uses", "info", "playbook"],
     "good_at": [
       "short farm-to-table loops",
       "tool-gated cutting",

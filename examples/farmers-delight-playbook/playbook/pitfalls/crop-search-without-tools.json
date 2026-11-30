@@ -1,0 +1,9 @@
+{
+  "id": "pitfall:crop-search-without-tools",
+  "symptom": "找到了作物但采不了/走不到",
+  "cause": "没有基础工具或路径不安全",
+  "fix": "先做工具、确认安全，再采集",
+  "severity": "medium",
+  "irreversible": false,
+  "applies_to": ["proc:find-first-mod-crop"]
+}

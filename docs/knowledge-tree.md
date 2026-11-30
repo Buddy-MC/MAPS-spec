@@ -65,15 +65,18 @@ agent/
 │   ├── facts.json                      registry / recipe provider 引用
 │   └── occurrence.json                 subject × occurrence
 └── playbook/
-    ├── manifest.json                   入口索引
+    ├── manifest.json                   逻辑树索引
     ├── entry.md                        入场说明
-    ├── progression.json                阶段图
-    ├── procedures.md                   过程性指导
-    ├── examples.md                     成功/失败示例
-    ├── pitfalls.json                   坑
-    ├── tips.md                         小知识
-    └── troubleshooting.md              排错
+    ├── progression/                    阶段节点
+    ├── procedures/                     过程节点
+    ├── examples/                       成功/失败示例
+    ├── pitfalls/                       坑
+    ├── troubleshooting/                排错
+    └── tips/                           小知识
 ```
+
+小模组可以把同类节点合在一个文件里；大模组 SHOULD 按 id 拆分。  
+Agent 按 manifest 的 id 查询，不靠猜目录。
 
 不是所有文件都必需。最小可以只有 `modcard.json`；  
 `playbook/` 是可选层，作者可以逐步补。

@@ -1,0 +1,9 @@
+{
+  "id": "stage:cooking-pot",
+  "goal": "做出一顿简单熟食",
+  "requires": ["stage:cutting-board", "heat-source"],
+  "actions": ["place_heat", "place_pot", "add_ingredients", "wait", "take_meal"],
+  "done_when": "拿到一份熟食，且锅状态正常",
+  "next": ["stage:meals"],
+  "pitfalls": ["pitfall:pot-without-heat", "pitfall:pot-wrong-slots"]
+}

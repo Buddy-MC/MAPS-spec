@@ -1,6 +1,8 @@
-# Farmer's Delight — 示例
+# 示例：村庄农田起步（成功）
 
-## E1: 村庄农田起步（成功）
+id: example:first-meal.village.success
+procedure: proc:first-cooked-meal
+outcome: success
 
 scenario:
 平原村庄附近，空手，目标是第一顿熟食。
@@ -32,27 +34,3 @@ success；约 15 分钟；拿到熟食。
 
 why:
 锅必须要有下方热源；村庄农田是最稳定的早期作物来源。
-
-## E2: 没有热源（失败）
-
-scenario:
-林地边缘，有锅和食材，没有炉灶/火。
-
-actions:
-- 放锅
-- 放食材
-- 等待
-
-observations:
-- 锅一直不工作
-- 食材没有变化
-
-outcome:
-failed；浪费了等待时间。
-
-why:
-缺少热源。正确做法是先做营火/炉灶，或找村庄厨房。
-
-failure_example:
-- 看到“锅已放下”不等于“锅在工作”
-- 应检查 heat_source / blocked 原因

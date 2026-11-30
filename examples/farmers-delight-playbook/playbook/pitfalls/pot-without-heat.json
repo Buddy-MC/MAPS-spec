@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:pot-without-heat",
+  "symptom": "锅放下后不工作，食材不变化",
+  "cause": "锅下方没有热源",
+  "fix": "在锅下放火、营火或炉灶",
+  "severity": "high",
+  "irreversible": false,
+  "check": "scan 锅下方方块 / 查锅状态",
+  "applies_to": ["proc:first-cooked-meal"]
+}

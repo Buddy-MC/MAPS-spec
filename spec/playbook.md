@@ -20,7 +20,7 @@ Playbook 不是人类攻略，也不是 JEI 的替代品。它回答：
 
 ## 2. 文件布局
 
-Playbook 位于 jar 内：
+Playbook 位于 jar 内。**manifest 是索引，文件是节点**：
 
 ```text
 agent/
@@ -31,13 +31,28 @@ agent/
 └── playbook/
     ├── manifest.json
     ├── entry.md
-    ├── progression.json
-    ├── procedures.md
-    ├── examples.md
-    ├── pitfalls.json
-    ├── tips.md
-    └── troubleshooting.md
+    ├── progression/
+    │   ├── 00-tools.json
+    │   ├── 10-find-crops.json
+    │   └── 20-cooking-pot.json
+    ├── procedures/
+    │   ├── first-cooked-meal.md
+    │   └── find-first-mod-crop.md
+    ├── examples/
+    │   ├── first-cooked-meal.village.success.md
+    │   └── first-cooked-meal.no-heat.failure.md
+    ├── pitfalls/
+    │   ├── pot-without-heat.json
+    │   └── cutting-board-wrong-tool.json
+    ├── troubleshooting/
+    │   ├── pot-not-working.md
+    │   └── crops-not-found.md
+    └── tips/
+        └── early-game.md
 ```
+
+小模组 MAY 把 `progression`、`pitfalls` 等保持为单个 JSON 文件；  
+大模组 SHOULD 按 id 拆分，避免出现几千行的 `procedures.md`。
 
 回退位置：`assets/<modid>/agent/...`，与 Mod Card 相同。
 
@@ -46,31 +61,55 @@ agent/
 - UTF-8、无 BOM；
 - 不包含可执行代码、密钥、玩家数据；
 - 单文件 SHOULD 小于 256 KB；大表应拆分并按需读取；
-- `manifest.json` MUST 存在，列出实际存在的文件。
+- `manifest.json` MUST 存在，列出实际存在的文件与逻辑关系；
+- 目录层级 SHOULD 控制在 1–2 层，不要按内容话题无限嵌套。
 
 ## 3. manifest.json
+
+`manifest.json` 是逻辑树的索引。文件路径只是存储位置，关系写在 `next` / `requires` / `pitfalls` / `examples` / `refs` 里。
 
 ```json
 {
   "schema": 1,
   "mod": "farmersdelight",
   "part": "playbook",
-  "files": {
-    "entry": "entry.md",
-    "progression": "progression.json",
-    "procedures": "procedures.md",
-    "examples": "examples.md",
-    "pitfalls": "pitfalls.json",
-    "tips": "tips.md",
-    "troubleshooting": "troubleshooting.md",
-    "facts": "../knowledge/facts.json",
-    "occurrence": "../knowledge/occurrence.json"
-  }
+  "entry": "entry.md",
+  "entries": [
+    {
+      "id": "stage:tools",
+      "kind": "stage",
+      "path": "progression/00-tools.json",
+      "next": ["stage:find-crops"]
+    },
+    {
+      "id": "proc:first-cooked-meal",
+      "kind": "procedure",
+      "path": "procedures/first-cooked-meal.md",
+      "stage": "stage:cooking",
+      "pitfalls": ["pitfall:pot-without-heat"],
+      "examples": [
+        "example:first-meal.village.success",
+        "example:first-meal.no-heat.failure"
+      ]
+    },
+    {
+      "id": "pitfall:pot-without-heat",
+      "kind": "pitfall",
+      "path": "pitfalls/pot-without-heat.json",
+      "applies_to": ["proc:first-cooked-meal"]
+    },
+    {
+      "id": "fact:tomato-occurrence",
+      "kind": "occurrence",
+      "path": "../knowledge/occurrence.json"
+    }
+  ]
 }
 ```
 
 所有路径相对于 `manifest.json`。  
-缺失的文件不是错误；宿主 SHOULD 按能力降级。
+缺失的文件不是错误；宿主 SHOULD 按能力降级。  
+Agent SHOULD 按 `id` 查询，不靠猜目录。
 
 ## 4. entry：入场
 
@@ -101,7 +140,7 @@ ask_when:
 
 ## 5. progression：阶段图
 
-`progression.json` 是阶段数组：
+`progression/` 下每个阶段一个 JSON（小模组也可用一个 `progression.json` 汇总）：
 
 ```json
 {
@@ -190,7 +229,7 @@ ask_when:
 
 ## 8. procedures：过程性指导
 
-`procedures.md` 或独立文件。每条过程 MUST 包含：
+`procedures/` 下每条过程一个文件。每条过程 MUST 包含：
 
 ```text
 id:
@@ -214,7 +253,7 @@ stop:
 
 ## 9. examples：示例
 
-`examples.md` 可以包含成功和失败轨迹：
+`examples/` 下每个示例一个文件；成功和失败分开：
 
 ```text
 scenario:

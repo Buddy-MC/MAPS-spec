@@ -1,0 +1,9 @@
+{
+  "id": "stage:cutting-board",
+  "goal": "做出砧板并能处理食材",
+  "requires": ["stage:find-crops"],
+  "actions": ["craft_cutting_board", "cut_food"],
+  "done_when": "砧板放下，切一次食材成功",
+  "next": ["stage:cooking-pot"],
+  "pitfalls": ["pitfall:cutting-board-wrong-tool"]
+}

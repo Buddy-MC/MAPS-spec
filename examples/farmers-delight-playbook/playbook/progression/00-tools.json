@@ -1,0 +1,8 @@
+{
+  "id": "stage:tools",
+  "goal": "拿到基础工具和木头",
+  "requires": [],
+  "actions": ["dig_tree", "craft_wooden_tools"],
+  "done_when": "有木头、木镐/木斧，能安全移动",
+  "next": ["stage:find-crops"]
+}

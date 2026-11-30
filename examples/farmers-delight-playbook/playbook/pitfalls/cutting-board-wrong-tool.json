@@ -1,0 +1,9 @@
+{
+  "id": "pitfall:cutting-board-wrong-tool",
+  "symptom": "砧板不处理食材",
+  "cause": "手里不是可切割工具",
+  "fix": "换刀/合适的切割工具",
+  "severity": "medium",
+  "irreversible": false,
+  "applies_to": ["stage:cutting-board"]
+}

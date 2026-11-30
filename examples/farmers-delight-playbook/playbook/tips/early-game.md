@@ -1,4 +1,4 @@
-# Farmer's Delight — 小知识
+# 早期小知识
 
 - [efficiency] 早期优先找村庄农田：作物和热源通常在一起。
 - [efficiency] 先做砧板再做锅：砧板是很多食谱的前置。

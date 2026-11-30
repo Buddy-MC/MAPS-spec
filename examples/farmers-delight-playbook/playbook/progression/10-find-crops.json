@@ -1,0 +1,14 @@
+{
+  "id": "stage:find-crops",
+  "goal": "找到第一批可种植作物",
+  "requires": ["stage:tools"],
+  "actions": ["scan_blocks", "locate_biome", "loot_village_farm"],
+  "done_when": "背包里至少有一种模组作物或种子",
+  "next": ["stage:cutting-board"],
+  "variants": {
+    "village": "优先找村庄农田",
+    "wild": "沿草甸/平原找野生作物",
+    "fallback": "先用原版作物，之后再找模组作物"
+  },
+  "pitfalls": ["pitfall:crop-search-without-tools"]
+}

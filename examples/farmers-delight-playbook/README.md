@@ -13,14 +13,17 @@
 modcard.json
   → playbook/manifest.json
     → entry.md
-    → progression.json
-    → procedures.md
-    → examples.md
-    → pitfalls.json
-    → tips.md
-    → troubleshooting.md
+    → progression/00-tools.json …
+    → procedures/first-cooked-meal.md …
+    → examples/… （按 id / procedure）
+    → pitfalls/… （按 id）
+    → troubleshooting/… （按症状）
+    → tips/early-game.md
     → knowledge/occurrence.json
     → knowledge/facts.json
 ```
+
+Agent 按 `manifest.json` 里的 `id` 查询；目录只是存储，逻辑关系在
+`next / requires / stage / pitfalls / examples / applies_to` 里。
 
 Mod Card 见 [`../../farmers-delight.modcard.json`](../../farmers-delight.modcard.json)。
