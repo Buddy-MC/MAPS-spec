@@ -137,6 +137,9 @@ Playability L1–L4 描述 Agent 实际玩得多好：
 
 知识树只是 L1 的入场券；L2–L4 还需要状态、动作、反馈、经验和教学能力。
 
+这些能力可以来自 Part II API，也可以来自 Hand 现有的 GUI 点击、状态查询、右键/菜单动作。  
+**Part II 不是前提**；Agent 能像玩家一样操作时，Part I 就能支撑 L1/L2。
+
 ## 7. 示例
 
 - [`../examples/farmers-delight/`](../examples/farmers-delight/) — Mod Card + Part I Playbook + Overlay 示例

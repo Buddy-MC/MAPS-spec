@@ -4,6 +4,9 @@
 > 关键词 MUST / SHOULD / MAY 按 RFC 2119 理解。
 > 本文承接 [`playbook.md`](playbook.md)：Part I 是结构化教程，Part II 让 Agent 看得到状态、做得了动作、收得到反馈。
 > 状态/动作/反馈属于 MAPS-2/3；知识层见 [`playbook.md`](playbook.md)。
+>
+> **Part II 是可选的。** 很多模组不会改源码加 API；只要 Agent 能像玩家一样点击 GUI、查询状态、执行右键/菜单动作，
+> Part I 就能指导这些系统。Part II 只用于提升可靠性、效率和自动化程度，不作为合规门槛。
 
 ## 1. 总则
 

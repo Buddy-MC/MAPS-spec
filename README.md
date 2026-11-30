@@ -61,7 +61,8 @@ MAPS-2  State & Actions   现在是什么状态？能做哪些语义动作？失
 MAPS-3  Feedback & Plan   进度、事件、试算、权限、审计
 ```
 
-MAPS-0 是入口；MAPS-3 是理想态。一个模组可以只做 MAPS-0（一份 JSON），也可以逐级往上。
+MAPS-0 是入口；MAPS-1 是现实的教程层；MAPS-2/3 是可选 API 扩展。  
+一个模组可以只做 MAPS-0/1，不提供任何运行时 API；这不等于不可玩。
 
 ## 两部分
 
@@ -79,6 +80,10 @@ Part II MAPS API
 
 Part I 由模组作者静态嵌入，任何宿主都能读；  
 Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
+
+> **Part I 是现实主路径，Part II 是可选加分。**  
+> 不要求每个模组改源码提供 API。只要 Agent 能像玩家一样点击 GUI、查询状态、执行右键/菜单动作，
+> 结构化文本就能指导很多系统；Part II 只用于提升可靠性、效率和自动化程度。
 
 - 知识树：[`docs/knowledge-tree.md`](docs/knowledge-tree.md)
 - Part I 规范：[`spec/playbook.md`](spec/playbook.md)
@@ -106,8 +111,10 @@ Overlay 只改 MAPS 数据，不改模组代码、API 行为、状态或动作�
 |---|---|---|---|
 | **MAPS-0** | Card | jar 内 `agent/modcard.json`：身份、介绍、入口（可为空）、边界 | 一份 JSON |
 | **MAPS-1** | Knowledge | 配方/用途/说明，或机器映射；或者一份结构化技能（SKILL.md） | 数据或文档 |
-| **MAPS-2** | State & Actions | 状态快照 + 语义动作 + 类型化失败码 | 代码 |
-| **MAPS-3** | Planning & Feedback | 试算/干跑、进度事件、权限与审计 | 代码 |
+| **MAPS-2** | State & Actions（可选） | 状态快照 + 语义动作 + 类型化失败码 | 代码 |
+| **MAPS-3** | Planning & Feedback（可选） | 试算/干跑、进度事件、权限与审计 | 代码 |
+
+MAPS-2/3 是加分项，不是合规门槛。缺少它们时，Agent 仍应能通过 Part I + 玩家等价动作来玩和指导。
 
 > 关键词 MUST / SHOULD / MAY 按 RFC 2119 理解。
 
