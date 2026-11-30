@@ -88,6 +88,8 @@ Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
 - 知识树：[`docs/knowledge-tree.md`](docs/knowledge-tree.md)
 - Part I 规范：[`spec/playbook.md`](spec/playbook.md)
 - Part I 示例：[`examples/farmers-delight/playbook/`](examples/farmers-delight/playbook/)
+- 烟火凡人心（父模组）示例：[`examples/flavor-immersed-daily/`](examples/flavor-immersed-daily/)
+- 东篱南山居（Argo）示例：[`examples/flavor-immersed-daily-argo/`](examples/flavor-immersed-daily-argo/)
 - Overlay 规范：[`spec/overlay.md`](spec/overlay.md)
 - Overlay 示例：[`examples/farmers-delight/overlay/`](examples/farmers-delight/overlay/)
 - Playability L1–L4：[`spec/playability-levels.md`](spec/playability-levels.md)
@@ -154,7 +156,8 @@ MAPS/
 │   │   ├── knowledge/
 │   │   ├── playbook/
 │   │   └── overlay/
-│   └── flavor-immersed-daily-argo/ ← 源码指南全量内容迁移 + 字段缺口试验
+│   ├── flavor-immersed-daily/     ← 父模组：厨具、屠宰、农业、数据包边界
+│   └── flavor-immersed-daily-argo/ ← 可选 Argo：农牧渔、经济、林业、纺织
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
     └── knowledge-tree.md         ← 知识树与两部分

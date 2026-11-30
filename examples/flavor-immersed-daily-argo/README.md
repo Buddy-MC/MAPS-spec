@@ -1,5 +1,7 @@
 # 东篱南山居 / Flavor Immersed Daily Argo — 全量内容迁移
 
+> 父模组包在 [`../flavor-immersed-daily/`](../flavor-immersed-daily/)；Argo 是可选项，不替代父模组的厨具/烹饪知识。
+
 这份示例把 2026-11-27 的源码扫描指南按 MAPS 结构完整落盘，并按可玩性优先级排布：
 
 ```text

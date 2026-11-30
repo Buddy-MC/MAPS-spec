@@ -146,6 +146,7 @@ Playability L1–L4 描述 Agent 实际玩得多好：
 ## 7. 示例
 
 - [`../examples/farmers-delight/`](../examples/farmers-delight/) — Mod Card + Part I Playbook + Overlay 示例
-- [`../examples/flavor-immersed-daily-argo/`](../examples/flavor-immersed-daily-argo/) — 源码指南全量内容迁移 + 字段缺口试验
+- [`../examples/flavor-immersed-daily/`](../examples/flavor-immersed-daily/) — 父模组：厨具、屠宰、农业、数据包边界
+- [`../examples/flavor-immersed-daily-argo/`](../examples/flavor-immersed-daily-argo/) — 可选 Argo：农牧渔、经济、林业、纺织
 - [`../spec/playbook.md`](../spec/playbook.md) — Part I 规范
 - [`../spec/playability.md`](../spec/playability.md) — Part II 规范
