@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "mod": "farmersdelight",
+  "part": "playbook",
+  "files": {
+    "entry": "entry.md",
+    "progression": "progression.json",
+    "procedures": "procedures.md",
+    "examples": "examples.md",
+    "pitfalls": "pitfalls.json",
+    "tips": "tips.md",
+    "troubleshooting": "troubleshooting.md",
+    "facts": "../knowledge/facts.json",
+    "occurrence": "../knowledge/occurrence.json"
+  }
+}

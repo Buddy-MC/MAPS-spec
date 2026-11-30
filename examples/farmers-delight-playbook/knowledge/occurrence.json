@@ -1,0 +1,33 @@
+{
+  "occurrences": [
+    {
+      "subject": "block:farmersdelight:tomato_crop",
+      "where": {
+        "biomes": ["plains", "meadow"],
+        "light": ">=9",
+        "soil": ["grass_block", "farmland"],
+        "structures": ["village"]
+      },
+      "frequency": "uncommon",
+      "source": "curated",
+      "version": "1.21.1",
+      "confidence": "medium",
+      "verify": "scan_blocks",
+      "note": "示例数据；不同版本/整合包可能不同，先 scan/locate 再行动"
+    },
+    {
+      "subject": "block:farmersdelight:rice_crop",
+      "where": {
+        "biomes": ["swamp", "mangrove_swamp"],
+        "near": ["water"],
+        "soil": ["grass_block", "dirt", "farmland"]
+      },
+      "frequency": "uncommon",
+      "source": "curated",
+      "version": "1.21.1",
+      "confidence": "low",
+      "verify": "scan_blocks",
+      "note": "示例数据；水稻的野生分布请以实际世界为准"
+    }
+  ]
+}

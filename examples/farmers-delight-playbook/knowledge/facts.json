@@ -1,0 +1,36 @@
+{
+  "facts": [
+    {
+      "subject": "item:farmersdelight:tomato",
+      "predicate": "acquisition",
+      "source": "recipe_provider",
+      "provider": "jei",
+      "query": {
+        "output": "farmersdelight:tomato"
+      },
+      "confidence": "high",
+      "note": "不要在 Playbook 里复制整张配方表；运行时查 recipe provider"
+    },
+    {
+      "subject": "block:farmersdelight:cooking_pot",
+      "predicate": "processing",
+      "requires": ["heat_below", "container"],
+      "source": "mod_api",
+      "confidence": "high"
+    },
+    {
+      "subject": "block:farmersdelight:cutting_board",
+      "predicate": "processing",
+      "requires": ["cutting_tool"],
+      "source": "mod_api",
+      "confidence": "high"
+    },
+    {
+      "subject": "block:farmersdelight:stove",
+      "predicate": "interaction",
+      "provides": ["heat"],
+      "source": "mod_api",
+      "confidence": "high"
+    }
+  ]
+}

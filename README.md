@@ -63,6 +63,27 @@ MAPS-3  Feedback & Plan   进度、事件、试算、权限、审计
 
 MAPS-0 是入口；MAPS-3 是理想态。一个模组可以只做 MAPS-0（一份 JSON），也可以逐级往上。
 
+## 两部分
+
+MAPS 分成 **Part I 结构化教程** 和 **Part II MAPS API**：
+
+```text
+Part I  Playbook
+├── MAPS-0  Card              身份、入口、边界
+└── MAPS-1  Knowledge         事实、occurrence、流程、过程、示例、坑、技巧
+
+Part II MAPS API
+├── MAPS-2  State & Actions   状态快照、语义动作、类型化失败
+└── MAPS-3  Feedback & Plan   试算、进度、权限、审计
+```
+
+Part I 由模组作者静态嵌入，任何宿主都能读；  
+Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
+
+- 知识树：[`docs/knowledge-tree.md`](docs/knowledge-tree.md)
+- Part I 规范：[`spec/playbook.md`](spec/playbook.md)
+- Part I 示例：[`examples/farmers-delight-playbook/`](examples/farmers-delight-playbook/)
+
 ## 符合级别
 
 | 级别 | 名称 | MUST | 典型成本 |
@@ -82,14 +103,17 @@ MAPS/
 ├── assets/maps.png               ← 项目图标
 ├── spec/
 │   ├── mod-card.md               ← MAPS-0：Mod Card 规范
-│   └── playability.md            ← MAPS-1/2/3：知识、状态、动作、反馈
+│   ├── playbook.md               ← MAPS-1：Part I 结构化教程
+│   └── playability.md            ← MAPS-2/3：状态、动作、反馈
 ├── schema/
 │   └── modcard.schema.json       ← Mod Card 的 JSON Schema（schema = 1）
 ├── examples/
 │   ├── create.modcard.json
-│   └── farmers-delight.modcard.json
+│   ├── farmers-delight.modcard.json
+│   └── farmers-delight-playbook/ ← Part I 结构化教程示例
 └── docs/
-    └── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
+    ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
+    └── knowledge-tree.md         ← 知识树与两部分
 ```
 
 > `examples/` 里的入口与动词可以是**提议中的**集成；规范允许名片先描述目标，宿主在运行时校正阶段会把未实现的入口标为缺失。

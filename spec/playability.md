@@ -1,8 +1,9 @@
-# MAPS-1/2/3：知识、状态、动作、反馈
+# MAPS Part II：状态、动作、反馈
 
-> 规范版本：0.1（Draft）
+> 规范版本：0.1（Draft）· 2026-11-30
 > 关键词 MUST / SHOULD / MAY 按 RFC 2119 理解。
-> 本文承接 [`mod-card.md`](mod-card.md)：MAPS-0 让 Agent 知道"有你"，本文让 Agent 知道"怎么玩"。
+> 本文承接 [`playbook.md`](playbook.md)：Part I 是结构化教程，Part II 让 Agent 看得到状态、做得了动作、收得到反馈。
+> 状态/动作/反馈属于 MAPS-2/3；知识层见 [`playbook.md`](playbook.md)。
 
 ## 1. 总则
 
