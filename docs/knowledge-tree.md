@@ -139,6 +139,6 @@ Playability L1–L4 描述 Agent 实际玩得多好：
 
 ## 7. 示例
 
-- [`../examples/farmers-delight-playbook/`](../examples/farmers-delight-playbook/) — Part I 的结构化教程示例
+- [`../examples/farmers-delight/`](../examples/farmers-delight/) — Mod Card + Part I Playbook + Overlay 示例
 - [`../spec/playbook.md`](../spec/playbook.md) — Part I 规范
 - [`../spec/playability.md`](../spec/playability.md) — Part II 规范

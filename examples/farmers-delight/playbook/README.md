@@ -10,7 +10,7 @@
 阅读顺序：
 
 ```text
-modcard.json
+../modcard.json
   → playbook/manifest.json
     → entry.md
     → progression/00-tools.json …
@@ -19,11 +19,11 @@ modcard.json
     → pitfalls/… （按 id）
     → troubleshooting/… （按症状）
     → tips/early-game.md
-    → knowledge/occurrence.json
-    → knowledge/facts.json
+    → ../knowledge/occurrence.json
+    → ../knowledge/facts.json
 ```
 
 Agent 按 `manifest.json` 里的 `id` 查询；目录只是存储，逻辑关系在
 `next / requires / stage / pitfalls / examples / applies_to` 里。
 
-Mod Card 见 [`../../farmers-delight.modcard.json`](../../farmers-delight.modcard.json)。
+Mod Card 见 [`../modcard.json`](../modcard.json)。

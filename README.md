@@ -82,9 +82,9 @@ Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
 
 - 知识树：[`docs/knowledge-tree.md`](docs/knowledge-tree.md)
 - Part I 规范：[`spec/playbook.md`](spec/playbook.md)
-- Part I 示例：[`examples/farmers-delight-playbook/`](examples/farmers-delight-playbook/)
+- Part I 示例：[`examples/farmers-delight/playbook/`](examples/farmers-delight/playbook/)
 - Overlay 规范：[`spec/overlay.md`](spec/overlay.md)
-- Overlay 示例：[`examples/farmers-delight-overlay/`](examples/farmers-delight-overlay/)
+- Overlay 示例：[`examples/farmers-delight/overlay/`](examples/farmers-delight/overlay/)
 
 ## Overlay
 
@@ -126,10 +126,12 @@ MAPS/
 │   ├── modcard.schema.json       ← Mod Card 的 JSON Schema（schema = 1）
 │   └── overlay.schema.json       ← Overlay 的 JSON Schema（schema = 1）
 ├── examples/
-│   ├── create.modcard.json
-│   ├── farmers-delight.modcard.json
-│   ├── farmers-delight-playbook/ ← Part I 结构化教程示例
-│   └── farmers-delight-overlay/  ← 数据包 Overlay 示例
+│   ├── create/                   ← Create：目前只有 Mod Card
+│   └── farmers-delight/          ← 完整示例：Mod Card + Playbook + Overlay
+│       ├── modcard.json
+│       ├── knowledge/
+│       ├── playbook/
+│       └── overlay/
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
     └── knowledge-tree.md         ← 知识树与两部分

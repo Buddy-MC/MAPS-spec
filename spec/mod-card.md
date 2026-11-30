@@ -152,7 +152,7 @@ Mod Card 是模组对 Agent 的**入口文档**。它回答"这是什么、给�
 
 ## 9. 示例
 
-- [`../examples/create.modcard.json`](../examples/create.modcard.json)
-- [`../examples/farmers-delight.modcard.json`](../examples/farmers-delight.modcard.json)
+- [`../examples/create/modcard.json`](../examples/create/modcard.json)
+- [`../examples/farmers-delight/modcard.json`](../examples/farmers-delight/modcard.json)
 
 示例中的 `entrypoints` 可以描述**提议中的**集成；在实现落地前，宿主会在运行时校正阶段把它们标为缺失。
