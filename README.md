@@ -93,6 +93,7 @@ Part II 通常需要运行时实现，宿主负责状态、动作和反馈。
 - Overlay 规范：[`spec/overlay.md`](spec/overlay.md)
 - Overlay 示例：[`examples/farmers-delight/overlay/`](examples/farmers-delight/overlay/)
 - Playability L1–L4：[`spec/playability-levels.md`](spec/playability-levels.md)
+- 没有 MAPS 会怎样：[`docs/without-maps.md`](docs/without-maps.md)
 
 ## Playability
 
@@ -160,7 +161,8 @@ MAPS/
 │   └── flavor-immersed-daily-argo/ ← 可选 Argo：农牧渔、经济、林业、纺织
 └── docs/
     ├── agent-friendly-mods.md    ← 设计笔记（背景、案例、反模式）
-    └── knowledge-tree.md         ← 知识树与两部分
+    ├── knowledge-tree.md         ← 知识树与两部分
+    └── without-maps.md           ← 无 MAPS 的影响推断与 A/B 验证方案
 ```
 
 > `examples/` 里的入口与动词可以是**提议中的**集成；规范允许名片先描述目标，宿主在运行时校正阶段会把未实现的入口标为缺失。
